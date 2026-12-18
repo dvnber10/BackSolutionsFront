@@ -1,5 +1,5 @@
 import { Moon, Sun } from 'lucide-react';
-import { useTheme } from '../../app/theme/ThemeProvider';
+import { useTheme } from '../../app/theme/theme';
 import './ThemeToggle.scss';
 
 /**

@@ -1,11 +1,18 @@
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { publicNav } from '../../app/navigation';
+import { useSiteSettings } from '../../features/content/queries';
 import { Logo } from './Logo';
 import './Footer.scss';
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const { data } = useSiteSettings();
+
+  const email = data?.contactEmail?.trim() || 'backsolutionsco@gmail.com';
+  const phone = data?.phone?.trim() || '+57 302 395 6923';
+  const address = data?.address?.trim() || 'Remoto · Colombia';
+  const phoneHref = `tel:${phone.replace(/[^\d+]/g, '')}`;
 
   return (
     <footer className="site-footer">
@@ -36,19 +43,19 @@ export function Footer() {
           <ul className="site-footer__list site-footer__list--contact">
             <li>
               <Mail aria-hidden="true" />
-              <a className="site-footer__link" href="mailto:backsolutionsco@gmail.com">
-                backsolutionsco@gmail.com
+              <a className="site-footer__link" href={`mailto:${email}`}>
+                {email}
               </a>
             </li>
             <li>
               <Phone aria-hidden="true" />
-              <a className="site-footer__link" href="tel:+570000000000">
-                +57 302 395 6923
+              <a className="site-footer__link" href={phoneHref}>
+                {phone}
               </a>
             </li>
             <li>
               <MapPin aria-hidden="true" />
-              <span>Remoto · Colombia</span>
+              <span>{address}</span>
             </li>
           </ul>
         </div>

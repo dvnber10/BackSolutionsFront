@@ -78,7 +78,7 @@ export default function ProjectDetail() {
 
           {data.liveUrl && (
             <div className="project-detail__actions">
-              <Button href={data.liveUrl} target="_blank" rel="noreferrer">
+              <Button href={data.liveUrl} target="_blank" rel="noopener noreferrer">
                 Ver sitio
                 <ExternalLink size={16} aria-hidden="true" />
               </Button>

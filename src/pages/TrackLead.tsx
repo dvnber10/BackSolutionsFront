@@ -120,7 +120,7 @@ export default function TrackLead() {
                         {formatCurrency(proposal.totalAmount, proposal.currency)}
                       </strong>
                       {proposal.pdfUrl && (
-                        <Button href={proposal.pdfUrl} target="_blank" rel="noreferrer" variant="secondary" size="sm">
+                        <Button href={proposal.pdfUrl} target="_blank" rel="noopener noreferrer" variant="secondary" size="sm">
                           <FileText size={16} aria-hidden="true" />
                           Ver PDF
                         </Button>

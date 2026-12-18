@@ -1,18 +1,11 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-
-export type ThemeChoice = 'light' | 'dark' | 'system';
-export type ResolvedTheme = 'light' | 'dark';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  ThemeContext,
+  type ResolvedTheme,
+  type ThemeChoice,
+} from './theme';
 
 const STORAGE_KEY = 'backsolutions:theme';
-
-type ThemeContextValue = {
-  choice: ThemeChoice;
-  resolved: ResolvedTheme;
-  setChoice: (choice: ThemeChoice) => void;
-  toggle: () => void;
-};
-
-const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function readStoredChoice(): ThemeChoice {
   if (typeof window === 'undefined') {
@@ -86,14 +79,4 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
-}
-
-export function useTheme() {
-  const context = useContext(ThemeContext);
-
-  if (!context) {
-    throw new Error('useTheme tiene que usarse dentro de <ThemeProvider>.');
-  }
-
-  return context;
 }

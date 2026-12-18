@@ -122,7 +122,7 @@ export default function Contact() {
                   label="Nombre"
                   required
                   autoComplete="name"
-                  placeholder="Tu nombre"
+                  placeholder="Tu nombre…"
                   error={errors.name?.message}
                   {...register('name')}
                 />
@@ -131,7 +131,7 @@ export default function Contact() {
                   type="email"
                   required
                   autoComplete="email"
-                  placeholder="tu@email.com"
+                  placeholder="tu@correo.com…"
                   error={errors.email?.message}
                   {...register('email')}
                 />
@@ -142,7 +142,7 @@ export default function Contact() {
                   label="Teléfono"
                   type="tel"
                   autoComplete="tel"
-                  placeholder="+57 3xx ..."
+                  placeholder="+57 300 000 0000…"
                   error={errors.phone?.message}
                   {...register('phone')}
                 />

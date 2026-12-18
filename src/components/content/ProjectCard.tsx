@@ -19,6 +19,8 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
             alt={project.coverImageAlt ?? project.title}
             loading="lazy"
             decoding="async"
+            width={1200}
+            height={750}
           />
         ) : (
           <span className="project-card__placeholder" aria-hidden="true">

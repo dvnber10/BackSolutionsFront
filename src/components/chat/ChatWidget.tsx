@@ -333,7 +333,7 @@ function ChatBubble({
           className="chat-msg__file"
           href={chatApi.attachmentUrl(publicToken, message.id)}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
         >
           <Paperclip size={14} aria-hidden="true" />
           {message.attachmentName ?? 'Adjunto'}
@@ -386,15 +386,49 @@ export function ChatWidget() {
     return () => window.removeEventListener(OPEN_EVENT, onOpen);
   }, []);
 
-  // Escape cierra y el foco vuelve al lanzador.
+  // Escape cierra el panel y Tab queda atrapado dentro (dialog accesible).
   useEffect(() => {
     if (!open) {
       return;
     }
 
+    const focusableSelector =
+      'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         setOpen(false);
+        return;
+      }
+
+      if (event.key !== 'Tab') {
+        return;
+      }
+
+      const panel = panelRef.current;
+      if (!panel) {
+        return;
+      }
+
+      const focusable = Array.from(panel.querySelectorAll<HTMLElement>(focusableSelector)).filter(
+        (element) => !element.hasAttribute('disabled') && element.tabIndex !== -1,
+      );
+      if (focusable.length === 0) {
+        event.preventDefault();
+        panel.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+
+      if (event.shiftKey && (active === first || active === panel)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
       }
     }
 
@@ -402,12 +436,22 @@ export function ChatWidget() {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
+  const wasOpen = useRef(false);
+
+  // Al abrir enfoca el panel; al cerrar devuelve el foco al lanzador.
   useEffect(() => {
-    if (!open) {
+    if (open) {
+      panelRef.current?.focus();
+      wasOpen.current = true;
       return;
     }
-    panelRef.current?.focus();
-  }, [open, chat?.publicToken]);
+    if (wasOpen.current) {
+      launcherRef.current?.focus();
+      wasOpen.current = false;
+    }
+  }, [open]);
+
+
 
   // Al abrir el panel, lo que hay hasta ahora queda como leído. Se actualiza el estado
   // local además del storage para que el punto de "respuesta nueva" no vuelva a
@@ -476,6 +520,11 @@ export function ChatWidget() {
     queryClient.removeQueries({ queryKey: chatKeys.conversation(token ?? '') });
   }
 
+  function closeChat() {
+    setOpen(false);
+    launcherRef.current?.focus();
+  }
+
   const status = conversation.data?.status;
 
   return (
@@ -518,10 +567,7 @@ export function ChatWidget() {
               type="button"
               className="chat-panel__close"
               aria-label="Cerrar el chat"
-              onClick={() => {
-                setOpen(false);
-                launcherRef.current?.focus();
-              }}
+              onClick={closeChat}
             >
               <X size={20} aria-hidden="true" />
             </button>

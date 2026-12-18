@@ -19,6 +19,8 @@ export function BlogCard({ post }: { post: BlogPostSummary }) {
             alt={post.coverImageAlt ?? post.title}
             loading="lazy"
             decoding="async"
+            width={1200}
+            height={675}
           />
         ) : (
           <span className="blog-card__placeholder" />

@@ -1,8 +1,16 @@
 import { Helmet } from 'react-helmet-async';
 
 const SITE_NAME = 'BackSolutions';
-const BASE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https://backsolutions.com';
-const DEFAULT_IMAGE = `${BASE_URL}/og-default.png`;
+const DEFAULT_SITE_URL = 'https://back-solutions-front-delta.vercel.app';
+
+function normalizeBaseUrl(url: string): string {
+  return url.endsWith('/') ? url.slice(0, -1) : url;
+}
+
+const BASE_URL = normalizeBaseUrl(
+  ((import.meta.env.VITE_SITE_URL as string | undefined)?.trim() || DEFAULT_SITE_URL),
+);
+const DEFAULT_IMAGE = `${BASE_URL}/favicon.ico`;
 
 type SeoProps = {
   title: string;

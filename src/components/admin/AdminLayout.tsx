@@ -88,7 +88,7 @@ export function AdminLayout() {
         </nav>
 
         <div className="admin__sidebar-foot">
-          <Link className="admin__site-link" to="/" target="_blank" rel="noreferrer">
+          <Link className="admin__site-link" to="/" target="_blank" rel="noopener noreferrer">
             <ExternalLink size={16} aria-hidden="true" />
             Ver sitio público
           </Link>

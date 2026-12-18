@@ -8,6 +8,11 @@
   padding-block: var(--s-20);
 }
 
+// Accesible para lectores de pantalla, invisible en pantalla.
+.visually-hidden {
+  @include visually-hidden;
+}
+
 // Rejilla responsive compartida por las secciones con tarjetas.
 .grid {
   display: grid;
